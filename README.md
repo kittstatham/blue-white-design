@@ -1,13 +1,13 @@
 # blue-white-design · 蓝白双风格报告设计
 
-面向报告、周报、竞品分析、方案、待办清单和数据看板的设计 Skill。同一套技能内提供 `deep` 与 `light` 两套独立规范，以及零外部依赖、可离线打开的单文件 HTML 模板。
+面向报告、周报、竞品分析、方案、待办清单、数据看板以及可编辑 PPTX 汇报单页的设计 Skill。同一套技能内提供 `deep` 与 `light` 两套独立规范、零外部依赖且可离线打开的单文件 HTML 模板，以及原生可编辑 `.pptx` 设计与既有 PPT 局部美化工程指南。
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | v3.2 |
-| 形态 | 技能文档 + 可离线打开的单文件 HTML 模板 |
-| 适用 | 周报、阶段复盘、竞品分析、方案说明、待办清单、Dashboard |
-| 不适用 | 整页深色主题、营销落地页、依赖后端交互的应用界面 |
+| 当前版本 | v3.3 |
+| 形态 | 技能文档 + 可离线打开的单文件 HTML 模板 + 可编辑 PPTX 设计工程指南 |
+| 适用 | 周报、阶段复盘、竞品分析、方案说明、待办清单、Dashboard、一页纸 PPT/PPTX 重设计与既有 PPT 局部美化 |
+| 不适用 | 整页深色主题、营销落地页、依赖后端交互的应用界面、整页贴图冒充可编辑 PPT |
 
 ## 效果预览
 
@@ -38,10 +38,11 @@
 
 ## 选择风格
 
-| 风格 | 适用内容 | 规范 | 模板 |
+| 风格 / 形态 | 适用内容 | 规范 | 模板或指南 |
 |---|---|---|---|
-| **Deep 深蓝白** | 重点汇报、成果展示、竞品结论、需要更强视觉层级的短报告 | [深蓝白规范](references/deep-blue-white.md) | [HTML 模板](assets/blue-white-report-template.html) |
-| **Light 浅蓝白** | 长文方案、知识阅读、流程和待办说明 | [浅蓝白规范](references/light-blue-white.md) | [HTML 模板](assets/blue-white-light-report-template.html) |
+| **Deep 深蓝白（HTML）** | 重点汇报、成果展示、竞品结论、需要更强视觉层级的短报告 | [深蓝白规范](references/deep-blue-white.md) | [HTML 模板](assets/blue-white-report-template.html) |
+| **Light 浅蓝白（HTML）** | 长文方案、知识阅读、流程和待办说明 | [浅蓝白规范](references/light-blue-white.md) | [HTML 模板](assets/blue-white-light-report-template.html) |
+| **PPTX 汇报 / 美化（`.pptx`）** | 一页纸架构图、高管汇报单页、既有企业 PPT 局部美化 | 对应风格规范 + [PPTX 工程指南](references/pptx-guide.md) | 基于原 `.pptx` 母版或 16:9 原生构建 |
 
 只说「蓝白」且无其他线索时默认选择 Deep，并在开头说明选型；明确要求长文阅读时选择 Light。两套规范各自定义首屏、文字、收尾和玻璃效果，**禁止混搭**。
 
@@ -83,7 +84,9 @@
 
 > **浅蓝白**：按 blue-white-design 的 light 套装生成；浅蓝首屏、墨蓝正文、白至浅蓝卡片、浅蓝收尾，保留跨首屏的玻璃导航条，严禁套入深色首尾和白字玻璃卡。
 
-> **玻璃增强**：按 deep 套装生成，并按 v3.2 在收尾节点容器与跨首屏的浮动导航条使用玻璃层（共 3 个模糊层）；结论主块仍反白，正文、表格与按钮不玻璃化。
+> **玻璃增强**：按 deep 套装生成，并按 v3.3 在收尾节点容器与跨首屏的浮动导航条使用玻璃层（共 3 个模糊层）；结论主块仍反白，正文、表格与按钮不玻璃化。
+
+> **PPTX 浅蓝白**：按 blue-white-design 的 light 套装与 `references/pptx-guide.md` 生成或局部美化可编辑 `.pptx`；保留既有母版与不改区，同级重点列用浅天蓝到浅冰蓝一体化连续渐变，去掉卡片左侧/上侧装饰条，以缎面渐变与蓝影呈现质感，并经 180 DPI 实图校验。
 
 ## 目录结构
 
@@ -97,7 +100,8 @@ blue-white-design/
 ├── references/
 │   ├── design-spec.md                        # 完整规范（唯一内容源）
 │   ├── deep-blue-white.md                    # 深蓝白轻量执行规范
-│   └── light-blue-white.md                   # 浅蓝白轻量执行规范
+│   ├── light-blue-white.md                   # 浅蓝白轻量执行规范（含多列连续渐变与卡片质感）
+│   └── pptx-guide.md                         # PPTX 设计、既有母版局部美化与 OOXML 工程指南
 └── assets/
     ├── blue-white-report-template.html       # deep 模板（含虚构示例内容）
     ├── blue-white-light-report-template.html # light 模板（含虚构示例内容）
@@ -105,7 +109,7 @@ blue-white-design/
     └── preview-light.png                     # light 渲染预览
 ```
 
-维护顺序固定：**先改 `references/design-spec.md`，再同步两份执行页与两份模板**，确保 SKILL、规范、执行页与模板共 6 项资料保持一致，避免规范与模板漂移。
+维护顺序固定：**先改 `references/design-spec.md`，再同步三份参考执行页、入口 `SKILL.md` 与两份模板**，确保共 7 项核心资料保持一致，避免规范与模板漂移。
 
 ## 设计基线
 
@@ -122,6 +126,7 @@ blue-white-design/
 |---|---|---|
 | 正文 | `#0f2a52` | 标题、正文，替代纯黑 |
 | 辅助 | `#3b5b8f` | 日期、来源、说明 |
+| 浅天蓝底次级说明 | `#1e447a` | 重点列浅天蓝渐变顶部的说明文字（对比度 ≥ 5.5:1） |
 | 链接 | `#1554b0` | 链接、按钮、蓝标签文字 |
 | 强调 | `#1d6ef5` | 强调线、图形、装饰 |
 | 按下（按钮） | `#082247` deep / `#c6dcfa` light | 必须比悬停更深 |
@@ -178,7 +183,7 @@ blue-white-design/
 
 ## 版本
 
-当前 v3.2，变更摘要见 [CHANGELOG.md](CHANGELOG.md)。
+当前 v3.3，变更摘要见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 授权
 

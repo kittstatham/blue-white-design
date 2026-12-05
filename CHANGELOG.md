@@ -4,7 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，日期为规范定稿日。
 
-## 未发布
+## v3.3 — 2026-12-05
+
+### 新增
+
+- **可编辑 PPTX 设计与工程执行指南**：新增 `references/pptx-guide.md`，覆盖一页纸架构图、高管汇报单页及既有企业 `.pptx` 局部美化全流程，强制交付原生可编辑形状与文本框，禁止整页贴图。
+- **既有 PPT 局部美化与母版保护**：明确「保母版、守边界、清残留」流程——基于原文件加载以保留原画布尺寸、企业母版与原生动态页码占位符，锁定不改区域并做 XML 逐字节校验，清理画布外孤立锚点与排版粗糙点。
+- **浅蓝白多列对照与卡片质感规则**（HTML 与 PPTX 共用，写入 `design-spec.md` §4.4 与 `light-blue-white.md`）：
+  - 同级重点列权重对等，采用五段连续纵向渐变（浅天蓝 `#A8CCFF`/`#9EC6FF` → 浅冰蓝 `#ECF4FF`/`#E2EEFF`），替代深蓝硬切冠头与悬殊冷暖对比；新增浅天蓝底次级说明色 `#1E447A`（对比度 ≥ 5.5:1）。
+  - 信息密集页普通卡片默认不叠加左侧/上侧装饰色条，改由「三段式缎面微渐变（`#FFFFFF → #FAFCFF → #EEF5FF`）+ 精细浅蓝描边 + `#1D6EF5` 蓝色弥散柔影 + 白边圆形线性图标徽章」建立层次。
+  - 新增三方角色低饱和色系：白瓷蓝（核心/平台）、浅香槟暖（分支/协同）、冷珠灰蓝（基层/兜底），并在表头配齐图例。
+- **OOXML / `python-pptx` 工程避坑与双闭环验收**（写入 `design-spec.md` §6.5 与 `pptx-guide.md` §4–§5）：
+  - 显式清零 `<p:style><a:effectRef idx="0">` 消除 PowerPoint 主题默认灰影；严格遵循 `<p:spPr>` 子节点顺序避免打开报修复；每个文本 run 同时声明 `<a:latin>`/`<a:ea>`/`<a:cs>` 中文字体；圆角按短边等比换算 `min(0.5, r / min(w, h))`。
+  - 建立「脚本结构与 XML 校验 + LibreOffice 导出 180 DPI PNG 实图目视走查」双闭环验收口径。
+
+### 变更
+
+- `SKILL.md` 升级至 v3.3：扩展目标、选型表、PPTX 汇报与局部美化工作流、共享硬规则、最小自检项，以及 7 文件成套维护清单。
+- `references/deep-blue-white.md`、`references/light-blue-white.md` 与两套 HTML 模板头部版本号同步至 v3.3；`design-spec.md` 附录 A 新增 `VR-05` 实测验证记录。
+
+### 仓库与文档
 
 - 采用 MIT 许可，新增 `LICENSE`，README 补充授权说明。
 - 新增 `assets/preview-deep.png` 与 `assets/preview-light.png`，README 增加「效果预览」章节，用真实模板渲染图说明两套风格的适用边界。
