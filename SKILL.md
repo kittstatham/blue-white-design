@@ -1,19 +1,20 @@
 ---
 name: blue-white-design
-description: 蓝白报告与汇报设计技能，内含深蓝白（deep，重点汇报展示）与浅蓝白（light，长文方案与一页纸阅读）两套分开的轻量设计规范、单文件 HTML 模板及可编辑 PPTX 设计工程指南；v3.1 加入局部玻璃层，v3.2 补全交互态与回退口径，v3.3 新增浅蓝白多列连续渐变、无装饰条缎面卡片质感、既有 PPT 局部美化母版保护与 OOXML 避坑验收。用于报告、周报、竞品分析、方案、待办清单、工作汇报、dashboard 及 PPT/PPTX 单页重设计与美化。用户提到蓝白风格、深蓝白、浅蓝白、浅色蓝白、报告HTML、PPT美化、按DESIGN规范时使用；按所选套装生成，不混用深浅首尾与文字配色。
+description: 蓝白报告与汇报设计技能，提供符合 Google DESIGN.md 规范的机读契约（DESIGN.md）以及深蓝白（deep，重点汇报展示）与浅蓝白（light，长文方案与一页纸阅读）两套分开的轻量设计规范、单文件 HTML 模板与可编辑 PPTX 设计工程指南；v3.1 加入局部玻璃层，v3.2 补全交互态与回退口径，v3.3 新增浅蓝白多列连续渐变、无装饰条缎面卡片质感、既有 PPT 局部美化母版保护与 OOXML 避坑验收，v3.4 全面对齐 Google DESIGN.md 规范并通过官方 designmd lint / export 校验。用于报告、周报、竞品分析、方案、待办清单、工作汇报、dashboard 及 PPT/PPTX 单页重设计与美化。用户提到蓝白风格、深蓝白、浅蓝白、浅色蓝白、报告HTML、PPT美化、按DESIGN规范时使用；按所选套装生成，不混用深浅首尾与文字配色。
 agent_created: true
 ---
 
-# 蓝白双风格设计 · v3.3
+# 蓝白双风格设计 · v3.4
 
 ## 目标
 
-生成可离线打开的报告类单文件 HTML，或原生可编辑的 PowerPoint（`.pptx`）汇报页/既有 PPT 美化稿。在同一技能内分别维护 **深蓝白 / deep** 与 **浅蓝白 / light**，不拆成两个安装包，不把浅色方案降为深色模板的零散覆盖。玻璃层是两套各自配方内的局部增强，不是第三套风格；deep 最多 3 个模糊层，light 保留 1 条玻璃导航条。
+提供「**Skill 工作流 + Google `DESIGN.md` 机读契约**」双轨协同：既可直接生成可离线打开的报告类单文件 HTML 或原生可编辑的 PowerPoint（`.pptx`），也可被支持 `DESIGN.md` 的 Agent 与 `@google/design.md` 工具链直接解析、Lint 校验及导出 Tailwind / DTCG Token。在同一技能内分别维护 **深蓝白 / deep** 与 **浅蓝白 / light**，不拆成两个安装包，不把浅色方案降为深色模板的零散覆盖。玻璃层是两套各自配方内的局部增强，不是第三套风格；deep 最多 3 个模糊层，light 保留 1 条玻璃导航条。
 
 ## 选型（先执行）
 
 | 指令或使用场景 | 套装 / 形态 | 必读规范 | 模板或指南 |
 |---|---|---|---|
+| 工具链机读 Token / 跨 Agent 协作 | `DESIGN.md` 双套契约 | `DESIGN.md`（根目录，通过 `designmd lint`） | 支持 `dtcg` / `css-tailwind` / `json-tailwind` 导出 |
 | 深蓝白、深蓝首屏、重点展示/成果汇报（HTML） | deep | `references/deep-blue-white.md` | `assets/blue-white-report-template.html` |
 | 浅蓝白、浅色蓝白、长文/阅读方案（HTML） | light | `references/light-blue-white.md` | `assets/blue-white-light-report-template.html` |
 | 汇报单页、一页纸架构图、既有 PPT 美化（`.pptx`） | deep 或 light + PPTX | 对应风格规范 + `references/pptx-guide.md` | 基于原 `.pptx` 母版或 16:9 原生构建 |
@@ -24,7 +25,7 @@ agent_created: true
 
 ### HTML 报告路径
 
-1. 读取所选套装的轻量规范；需要完整参数、玻璃 token 或维护规范时再读 `references/design-spec.md`。
+1. 读取根目录 `DESIGN.md`（获取机读 Token 与正反约束）及所选套装的轻量规范；需要完整参数、玻璃 token 或维护规范时再读 `references/design-spec.md`。
 2. 复制对应独立模板到交付文件；保留 `data-blue-white-style="deep|light"` 标记，替换标题/内容插槽。只复制本套组件，不从另一套借首屏、反白字、收尾区或玻璃配方。
 3. 结论先行，根据真实内容挑选章节；deep 推荐结论/总览/发现/明细/风险/下一步，light 推荐结论/导航/方案/流程/待办/依据。不为凑骨架编造统计、人员或任务。
 4. 引用语义 CSS 变量；字阶用 `--type-*` 成组引用，采用共享 4px 间距梯度及三档圆角/阴影；金融数值用 `.finance` 组件实现红涨绿跌，不把金融涨跌和任务好坏混为同义。
@@ -36,7 +37,7 @@ agent_created: true
 
 ### PPTX 汇报与局部美化路径（v3.3 新增）
 
-1. 先读所选套装轻量规范与 `references/pptx-guide.md`。若是美化既有 `.pptx`，直接加载原文件，完整保留原画布尺寸、企业母版底图、原生动态页码占位符与用户指定不改的区域，并清理画布外残留锚点。
+1. 先读根目录 `DESIGN.md`、所选套装轻量规范与 `references/pptx-guide.md`。若是美化既有 `.pptx`，直接加载原文件，完整保留原画布尺寸、企业母版底图、原生动态页码占位符与用户指定不改的区域，并清理画布外残留锚点。
 2. 浅蓝白多列对照采用同级对等的浅天蓝→浅冰蓝连续纵向渐变，不做生硬深蓝冠头切块，也不用“深橙 vs 浅桃”悬殊对比；普通卡片默认不加左侧/上侧装饰色条，靠三段式缎面微渐变、浅蓝描边、蓝色柔影与白边圆形图标徽章呈现质感；多方职责用白瓷蓝 / 浅香槟 / 冷珠灰蓝区分并在表头配齐图例。
 3. 工程生成遵守 OOXML 硬规则：清零 `<p:style><a:effectRef idx="0">` 杜绝默认灰影；按 `xfrm → prstGeom → fill → ln → effectLst` 顺序操作 `<p:spPr>`；每个 run 同时声明 `<a:ea>`/`<a:latin>` 中文字体；圆角按短边等比换算 `min(0.5, r / min(w, h))`。严禁整页贴大图冒充可编辑 PPT。
 4. 执行「脚本校验文案与保留区 XML + LibreOffice 导出 180 DPI PNG 实图走查」双闭环，逐项消除灰影、贴边裁切、断字与渐变断层后再交付。
@@ -60,6 +61,7 @@ agent_created: true
 ## 最小自检
 
 - 选型标记与首屏、字色、结论、收尾是否一致？
+- 修改规范后是否通过 `npx -p @google/design.md designmd lint DESIGN.md`（`0 errors, 0 warnings`）？
 - 字阶是否成组引用、间距/圆角/阴影是否遵循选定套装、是否有未使用 token？
 - 浅底标签、辅助文字、浅天蓝渐变顶区、深底最亮区域、玻璃合成底的实际对比度是否达标？
 - HTML：玻璃是否只出现在允许位置、层数是否在上限内、内部文字全为 ink，且有降级与打印回退？
@@ -69,7 +71,8 @@ agent_created: true
 
 ## 资源
 
-- `references/design-spec.md`：完整设计规范，两套 token、配方、验证记录与维护规则。
+- `DESIGN.md`：符合 Google `DESIGN.md` 开放规范的机读 Token + 10 节标准设计契约。
+- `references/design-spec.md`：完整设计规范，两套详细工程约束、验证记录与维护规则。
 - `references/deep-blue-white.md`：深蓝白轻量执行规范。
 - `references/light-blue-white.md`：浅蓝白轻量执行规范（含多列连续渐变与卡片质感规则）。
 - `references/pptx-guide.md`：PPTX 蓝白设计、既有母版局部美化与 OOXML 工程执行指南。
@@ -78,4 +81,4 @@ agent_created: true
 
 ## 维护
 
-先更新 `references/design-spec.md`，再同步三份参考执行页、本入口与两份模板，保持 7 个文件成套一致；交付前复制分发副本并逐字节核对。目录结构使用相对路径，不写设备绝对路径、账号、仓库地址或外部链接。发布到共享技能库、跨设备同步与版本回执按对应授权单独执行，不以发布授权代替结果验收。
+先更新 `DESIGN.md` 与 `references/design-spec.md`，执行 `designmd lint` 与三格式 `export` 校验，再同步三份参考执行页、本入口与两份模板，保持 8 个文件成套一致；交付前复制分发副本并逐字节核对。目录结构使用相对路径，不写设备绝对路径、账号、仓库地址或外部链接。发布到共享技能库、跨设备同步与版本回执按对应授权单独执行，不以发布授权代替结果验收。

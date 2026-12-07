@@ -4,8 +4,8 @@
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | v3.3 |
-| 形态 | 技能文档 + 可离线打开的单文件 HTML 模板 + 可编辑 PPTX 设计工程指南 |
+| 当前版本 | v3.4 |
+| 形态 | 技能文档 + Google `DESIGN.md` 机读契约 + 可离线打开的单文件 HTML 模板 + 可编辑 PPTX 设计工程指南 |
 | 适用 | 周报、阶段复盘、竞品分析、方案说明、待办清单、Dashboard、一页纸 PPT/PPTX 重设计与既有 PPT 局部美化 |
 | 不适用 | 整页深色主题、营销落地页、依赖后端交互的应用界面、整页贴图冒充可编辑 PPT |
 
@@ -40,6 +40,7 @@
 
 | 风格 / 形态 | 适用内容 | 规范 | 模板或指南 |
 |---|---|---|---|
+| **机读契约（`DESIGN.md`）** | 工具链机读 Token、跨 Agent 协作、`@google/design.md` 导出 | [DESIGN.md](DESIGN.md)（已通过 `designmd lint`） | 支持 `dtcg` / `css-tailwind` / `json-tailwind` 导出 |
 | **Deep 深蓝白（HTML）** | 重点汇报、成果展示、竞品结论、需要更强视觉层级的短报告 | [深蓝白规范](references/deep-blue-white.md) | [HTML 模板](assets/blue-white-report-template.html) |
 | **Light 浅蓝白（HTML）** | 长文方案、知识阅读、流程和待办说明 | [浅蓝白规范](references/light-blue-white.md) | [HTML 模板](assets/blue-white-light-report-template.html) |
 | **PPTX 汇报 / 美化（`.pptx`）** | 一页纸架构图、高管汇报单页、既有企业 PPT 局部美化 | 对应风格规范 + [PPTX 工程指南](references/pptx-guide.md) | 基于原 `.pptx` 母版或 16:9 原生构建 |
@@ -84,7 +85,7 @@
 
 > **浅蓝白**：按 blue-white-design 的 light 套装生成；浅蓝首屏、墨蓝正文、白至浅蓝卡片、浅蓝收尾，保留跨首屏的玻璃导航条，严禁套入深色首尾和白字玻璃卡。
 
-> **玻璃增强**：按 deep 套装生成，并按 v3.3 在收尾节点容器与跨首屏的浮动导航条使用玻璃层（共 3 个模糊层）；结论主块仍反白，正文、表格与按钮不玻璃化。
+> **玻璃增强**：按 deep 套装生成，并按 v3.4 在收尾节点容器与跨首屏的浮动导航条使用玻璃层（共 3 个模糊层）；结论主块仍反白，正文、表格与按钮不玻璃化。
 
 > **PPTX 浅蓝白**：按 blue-white-design 的 light 套装与 `references/pptx-guide.md` 生成或局部美化可编辑 `.pptx`；保留既有母版与不改区，同级重点列用浅天蓝到浅冰蓝一体化连续渐变，去掉卡片左侧/上侧装饰条，以缎面渐变与蓝影呈现质感，并经 180 DPI 实图校验。
 
@@ -93,6 +94,7 @@
 ```
 blue-white-design/
 ├── SKILL.md                                  # 技能入口：选型、工作流、硬规则、自检
+├── DESIGN.md                                 # Google DESIGN.md 机读契约（通过 designmd lint / export）
 ├── README.md
 ├── CHANGELOG.md                              # 版本记录
 ├── LICENSE                                   # MIT 许可
@@ -109,7 +111,7 @@ blue-white-design/
     └── preview-light.png                     # light 渲染预览
 ```
 
-维护顺序固定：**先改 `references/design-spec.md`，再同步三份参考执行页、入口 `SKILL.md` 与两份模板**，确保共 7 项核心资料保持一致，避免规范与模板漂移。
+维护顺序固定：**先改 `references/design-spec.md`，再同步根目录 `DESIGN.md`、三份参考执行页、入口 `SKILL.md` 与两份模板**，确保共 8 项核心资料保持一致，避免规范与模板漂移。
 
 ## 设计基线
 
@@ -183,7 +185,7 @@ blue-white-design/
 
 ## 版本
 
-当前 v3.3，变更摘要见 [CHANGELOG.md](CHANGELOG.md)。
+当前 v3.4，变更摘要见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 授权
 

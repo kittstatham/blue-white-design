@@ -1,6 +1,6 @@
 # 蓝白双风格 · PPTX 设计与工程执行指南
 
-> v3.3 · 2026-12-05。与完整规范成套维护；色彩与排版底线见 `design-spec.md`，浅蓝白配方见 `light-blue-white.md`。
+> v3.4 · 2026-12-07。与完整规范成套维护；机读 Token 见 `../DESIGN.md`，色彩与排版底线见 `design-spec.md`，浅蓝白配方见 `light-blue-white.md`。
 
 ## 1. 适用场景与交付边界
 

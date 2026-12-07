@@ -1,6 +1,6 @@
 # 深蓝白 / deep · 轻量执行规范
 
-> v3.3 · 2026-12-05。与完整规范成套维护；完整依据见 `design-spec.md`。HTML 交付使用 `../assets/blue-white-report-template.html`（保留旧模板路径），PPTX 交付另读 `pptx-guide.md`。
+> v3.4 · 2026-12-07。与完整规范成套维护；机读 Token 契约见 `../DESIGN.md`（`deep-*`），完整依据见 `design-spec.md`。HTML 交付使用 `../assets/blue-white-report-template.html`（保留旧模板路径），PPTX 交付另读 `pptx-guide.md`。
 
 ## 一眼识别
 

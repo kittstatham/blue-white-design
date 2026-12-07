@@ -4,6 +4,20 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，日期为规范定稿日。
 
+## v3.4 — 2026-12-07
+
+### 新增
+
+- **Google `DESIGN.md` 机读契约**：新增根目录 `DESIGN.md`，全面对齐 Google `DESIGN.md` 规范，提供深蓝白（`deep`）与浅蓝白（`light`）双套隔离的机读 Token（38 colors、13 typography scales、4 rounded、12 spacing、33 components）及正反约束。
+- **`@google/design.md` 工具链校验与导出**：通过 `designmd lint`（`0 errors, 0 warnings`），支持 `dtcg`、`css-tailwind`、`json-tailwind` 三种格式导出，实现「Skill 工作流 + `DESIGN.md` 机读契约」双轨协同。
+
+### 变更
+
+- `SKILL.md` 升级至 v3.4：更新双轨协同目标、选型表及 HTML / PPTX 工作流，要求先读根目录 `DESIGN.md`。
+- `references/design-spec.md` 升级至 v3.4，附录 A 新增 `VR-06` 实测验证记录。
+- `references/deep-blue-white.md`、`references/light-blue-white.md`、`references/pptx-guide.md` 与两套 HTML 模板头部版本号同步至 v3.4。
+- 同步更新 `README.md` 版本号、目录结构与维护顺序说明。
+
 ## v3.3 — 2026-12-05
 
 ### 新增

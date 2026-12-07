@@ -1,9 +1,9 @@
 ---
-tags: [design, design-system, 报告交付, 前端, PPTX]
+tags: [design, design-system, 报告交付, 前端, PPTX, DESIGN.md]
 created: 2026-09-17
-updated: 2026-12-05
-version: "3.3"
-source: 深蓝白取自2026-09-17已验收报告；浅蓝白取自2026-10-23浅色长文报告；2026-10-23明确要求双风格分开；2026-11-04按《磨砂玻璃界面，层次这样做》的"先做可读面板、再模糊背后画面"方法补充局部玻璃层；2026-11-19按设计走查结论修订为v3.1，同日第二轮复审按N1–N7修订为v3.2；2026-12-05结合浅蓝白PPT单页与既有PPT局部美化实操，修订为v3.3，沉淀卡片质感、连续渐变过渡与PPTX工程规范
+updated: 2026-12-07
+version: "3.4"
+source: 深蓝白取自2026-09-17已验收报告；浅蓝白取自2026-10-23浅色长文报告；2026-10-23明确要求双风格分开；2026-11-04补充局部玻璃层；2026-11-19修订为v3.1与v3.2；2026-12-05结合浅蓝白PPT单页与既有PPT局部美化修订为v3.3；2026-12-07对齐 Google DESIGN.md 开放规范升级为v3.4
 stage: distill
 type: design-system
 status: active
@@ -13,9 +13,9 @@ canonical: references/design-spec.md
 # DESIGN 规范：报告类蓝白双风格
 
 > 在同一 `blue-white-design` 技能内提供两套独立风格：**深蓝白 / deep** 与 **浅蓝白 / light**。深蓝白不是整页暗色模式，浅蓝白也不是给旧模板换一个背景色。
-> 本文为完整设计规范；技能内 `references/design-spec.md` 是同一文本的镜像。维护时先改完整规范，再同步镜像、轻量执行页（含 PPTX 指南）与两份 HTML 模板，保持单一内容源与相对目录结构。
+> 根目录 `DESIGN.md` 提供符合 Google `DESIGN.md` 开放格式（YAML Token + 10 节标准结构 + `@path` 引用）的机读契约；本文 `references/design-spec.md` 为完整中文工程治理细则。维护时先更新 `DESIGN.md` 与本规范，再同步三份执行参考页与两份 HTML 模板，保持 8 个文件成套一致。
 > v2 保留原风格识别，新增浅色方案；间距、字阶、圆角、阴影和对比度属于规范化调整，不冒称原成品逐像素数值或已完成用户验收。
-> v3 只新增「局部玻璃层」这一层可选增强：**玻璃不改动两套风格的首屏、字色、结论与收尾签名**，正文始终留在清晰的不透明或高不透明层上。v3.1 为走查修订版，补齐状态、字阶、空态与可追溯规则。v3.2 为第二轮复审修订版：补锚点按下态、空态对齐与 live region 边界、加载态焦点、强制色彩回退与 200% 缩放口径。v3.3 新增浅蓝白多列对照连续渐变过渡、无装饰条缎面卡片质感、三方角色色系，以及可编辑 `.pptx` 交付与既有母版局部美化工程规范（见 `references/pptx-guide.md`）。
+> v3 只新增「局部玻璃层」这一层可选增强：**玻璃不改动两套风格的首屏、字色、结论与收尾签名**，正文始终留在清晰的不透明或高不透明层上。v3.1/v3.2 补齐交互态、字阶、空态与强制色彩回退。v3.3 新增浅蓝白多列对照连续渐变过渡、无装饰条缎面卡片质感、三方角色色系及 `references/pptx-guide.md`。v3.4 补齐根目录 `DESIGN.md`（含 Motion 与 Voice & Content Strategy 独立章节），并通过官方 `@google/design.md` CLI 的 `lint`（0 errors, 0 warnings）与 `export`（`dtcg` / `css-tailwind` / `json-tailwind`）校验。
 > 本文不含任何设备路径、账号、仓库地址或外部链接，可直接随技能分发。
 
 ## 1. 先选一套，禁止混搭
@@ -272,11 +272,11 @@ canonical: references/design-spec.md
 
 ## 7. 维护关系
 
-- 修改视觉规则先改完整规范，再把同一文本同步到 `references/design-spec.md`；随后更新三份执行参考页（`deep-blue-white.md`、`light-blue-white.md`、`pptx-guide.md`）、入口 `SKILL.md` 与两份模板，最后核对入口引用。不保留任何设备绝对路径，脚本与技能都按相对目录解析。
-- 目录结构固定：`SKILL.md`、`references/design-spec.md`、`references/deep-blue-white.md`、`references/light-blue-white.md`、`references/pptx-guide.md`、`assets/blue-white-report-template.html`、`assets/blue-white-light-report-template.html`，共 7 个文件。
+- 修改视觉规则先同步更新根目录 `DESIGN.md` 与 `references/design-spec.md`，执行 `@google/design.md` 的 `lint` 与三格式 `export` 校验，随后更新三份执行参考页（`deep-blue-white.md`、`light-blue-white.md`、`pptx-guide.md`）、入口 `SKILL.md` 与两份模板，最后核对入口引用。不保留任何设备绝对路径，脚本与技能都按相对目录解析。
+- 目录结构固定：`DESIGN.md`、`SKILL.md`、`references/design-spec.md`、`references/deep-blue-white.md`、`references/light-blue-white.md`、`references/pptx-guide.md`、`assets/blue-white-report-template.html`、`assets/blue-white-light-report-template.html`，共 8 个文件。
 - 分发副本与安装副本按同一份文本复制，逐字节核对；不要求额外生成工作区镜像，也不依赖任何外部服务。
 - 发布到共享技能库、跨设备同步和版本回执按对应授权单独执行；**本文只保存规范，不以发布授权代替结果验收**。
-- v3.3 为本机规范、技能与交付物修订（v3.2 为上一轮）；发布状态另看发布回执与审核结论。
+- v3.4 为本机规范、技能与交付物修订（v3.3 为上一轮）；发布状态另看发布回执与审核结论。
 
 ## 附录 A · 验证记录（非跨浏览器硬规则）
 
@@ -287,6 +287,7 @@ canonical: references/design-spec.md
 | VR-03 | 2026-11-19 | 确定性静态检查 | 合成色对、token 使用、字阶组合、hover/active、清单哈希、链接与脱敏扫描 | 结果见 `validation-result.json` 的 `issue_traces`；静态检查不替代视觉与键盘验收。 |
 | VR-04 | 2026-11-19 | Chrome 设备指标覆写 320–1440px，另模拟打印 / 强制色彩 / 减少动效 | 两套模板的整页溢出、玻璃层数、媒体查询回退 | 320/360/390/640/768/1024/1280/1440 均无整页横向溢出，表格仅在容器内滚动；打印下玻璃模糊归零、底实白、导航隐藏、首屏文字转 ink；减少动效下 spinner 隐藏；强制色彩由系统接管颜色。桌面窗口直接设 360/390 会被钳制为约 500px，窄屏必须用设备指标覆写。 |
 | VR-05 | 2026-12-05 | `python-pptx` + LibreOffice Impress 24.2 + `pdftoppm` 180 DPI（fontconfig 映射 `Noto Sans CJK SC`） | 浅蓝白单页架构重设计与既有 `20"×11.25"` 企业 PPT 局部美化 | 仅设 `shadow.inherit=False` 仍会残留 `<a:effectRef idx="2">` 主题灰影，必须清零 `effectRef` 并按规范顺序写入 `<p:spPr>`；连续五段浅天蓝→浅冰蓝渐变配无装饰条缎面卡与蓝影，过渡自然且三方角色清晰；局部美化保留元素经 XML 逐字节校验零改动。 |
+| VR-06 | 2026-12-07 | `@google/design.md` CLI（`designmd lint` / `export`） | 根目录 `DESIGN.md` 格式、10 节顺序、`@path` 引用、WCAG 对比度、孤立 Token 与 Tailwind/DTCG 导出 | `lint` 通过：`0 errors, 0 warnings`（解析 38 colors、13 typography scales、4 rounded、12 spacing、33 components）；`dtcg`、`css-tailwind`、`json-tailwind` 三格式导出均退出码 0。 |
 
 ## 附录 B · 走查问题编号（可追溯留档）
 

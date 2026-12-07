@@ -1,6 +1,6 @@
 # 浅蓝白 / light · 轻量执行规范
 
-> v3.3 · 2026-12-05。采用浅蓝渐变与墨蓝正文，并统一排版参数；不声称逐像素还原或已完成用户验收。完整依据见 `design-spec.md`；HTML 交付使用 `../assets/blue-white-light-report-template.html`，PPTX 交付另读 `pptx-guide.md`。
+> v3.4 · 2026-12-07。采用浅蓝渐变与墨蓝正文，并统一排版参数；机读 Token 契约见 `../DESIGN.md`（`light-*`），完整依据见 `design-spec.md`。HTML 交付使用 `../assets/blue-white-light-report-template.html`，PPTX 交付另读 `pptx-guide.md`。
 
 ## 一眼识别
 
