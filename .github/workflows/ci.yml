@@ -1,0 +1,39 @@
+name: Validate Design System
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run static consistency checks
+        run: python3 scripts/validate.py
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Lint DESIGN.md with @google/design.md
+        run: npx -y -p @google/design.md designmd lint DESIGN.md
+
+      - name: Export DESIGN.md tokens (DTCG & Tailwind)
+        run: |
+          mkdir -p /tmp/designmd-export
+          npx -y -p @google/design.md designmd export DESIGN.md --format dtcg > /tmp/designmd-export/tokens.dtcg.json
+          npx -y -p @google/design.md designmd export DESIGN.md --format css-tailwind > /tmp/designmd-export/theme.css
+          npx -y -p @google/design.md designmd export DESIGN.md --format json-tailwind > /tmp/designmd-export/tailwind.json
+          test -s /tmp/designmd-export/tokens.dtcg.json
+          test -s /tmp/designmd-export/theme.css
+          test -s /tmp/designmd-export/tailwind.json

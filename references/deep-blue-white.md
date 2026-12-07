@@ -30,7 +30,7 @@
 
 - 字阶成组引用 `--type-*`：`--type-hero`（`clamp(26px,3.15vw,34px)/1.29/800`）、`--type-h2` 24/36/800、`--type-h3` 18/28/700、`--type-lead` 20/32/700、`--type-body` 14/24/400、`--type-table` 14/24/400、`--type-button` 14/24/600、`--type-section-no` 14/24/800（40px 方块内）、`--type-caption` 13/24/400、`--type-tag` 12/20/600、`--type-stat` 40/48/800。不散写字号 + 行高对。
 - 主容器1080px，桌面padding32/24/64，手机16/16/40；首屏padding40，手机24；卡片padding24，手机16；gap16；章距56。
-- 间距只4/8/12/16/24/32/40/48/56/64；圆角只12/24/32，pill999和圆50%例外。
+- 间距只4/8/12/16/24/32/40/48/56/64；圆角只12/24/32，pill9999和圆50%例外。
 - 1024px 中间宽度只调容器内边距与网格列数，不改字号；760px 下双栏转单栏。
 - 方向用逻辑属性：`border-inline-start`、`padding-inline-start`、`text-align:start`、`inset-inline-start`。
 - 结论先行；统计/发现/人员明细/风险/节点按内容选用，不造无意义大数字。数字tabular-nums，不用渐变文字。

@@ -61,6 +61,7 @@ colors:
   light-column-sky: "#A8CCFF"
   light-column-sky-alt: "#9EC6FF"
   light-sky-sub: "#1E447A"
+  light-champagne-surface: "#FFEFD6"
   light-slate-surface: "#ECEFF6"
   light-glass-fill: "rgba(255, 255, 255, 0.55)"
   light-glass-stroke-soft: "rgba(15, 42, 82, 0.12)"
@@ -77,69 +78,74 @@ colors:
 ```yaml
 typography:
   hero-sm:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 26px
     fontWeight: 800
     lineHeight: 1.29
     letterSpacing: 1px
   hero-lg:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 34px
     fontWeight: 800
     lineHeight: 1.29
     letterSpacing: 1px
   h2:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 24px
     fontWeight: 800
     lineHeight: 36px
   h3:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 18px
     fontWeight: 700
     lineHeight: 28px
   lead:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 20px
     fontWeight: 700
     lineHeight: 32px
   body-deep:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 24px
   body-light:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 15px
     fontWeight: 400
     lineHeight: 28px
   table:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 24px
   button:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 14px
     fontWeight: 600
     lineHeight: 24px
-  section-no:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+  section-no-deep:
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
+    fontSize: 14px
+    fontWeight: 800
+    lineHeight: 24px
+  section-no-light:
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 14px
     fontWeight: 700
     lineHeight: 36px
   caption:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 13px
     fontWeight: 400
     lineHeight: 24px
   tag:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 12px
     fontWeight: 600
     lineHeight: 20px
   stat:
-    fontFamily: "PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "system-ui, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
     fontSize: 40px
     fontWeight: 800
     lineHeight: 48px
@@ -313,12 +319,29 @@ components:
     typography: "{typography.caption}"
     rounded: "{rounded.sm}"
     padding: "{spacing.sm}"
+  role-champagne-card:
+    backgroundColor: "{colors.light-champagne-surface}"
+    textColor: "{colors.warning}"
+    typography: "{typography.h3}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.md}"
   role-slate-card:
     backgroundColor: "{colors.light-slate-surface}"
     textColor: "{colors.ink}"
     typography: "{typography.h3}"
     rounded: "{rounded.sm}"
     padding: "{spacing.md}"
+  section-no-badge-deep:
+    backgroundColor: "{colors.link}"
+    textColor: "{colors.deep-on-strong}"
+    typography: "{typography.section-no-deep}"
+    rounded: "{rounded.sm}"
+    size: 40px
+  section-no-label-light:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.link}"
+    typography: "{typography.section-no-light}"
+    padding: "{spacing.xs}"
   glass-bar-deep:
     backgroundColor: "{colors.deep-glass-fill}"
     textColor: "{colors.ink}"

@@ -100,10 +100,12 @@ blue-white-design/
 ├── LICENSE                                   # MIT 许可
 ├── .gitignore
 ├── references/
-│   ├── design-spec.md                        # 完整规范（唯一内容源）
+│   ├── design-spec.md                        # 完整中文工程治理细则
 │   ├── deep-blue-white.md                    # 深蓝白轻量执行规范
 │   ├── light-blue-white.md                   # 浅蓝白轻量执行规范（含多列连续渐变与卡片质感）
 │   └── pptx-guide.md                         # PPTX 设计、既有母版局部美化与 OOXML 工程指南
+├── scripts/
+│   └── validate.py                           # 零依赖静态一致性校验脚本
 └── assets/
     ├── blue-white-report-template.html       # deep 模板（含虚构示例内容）
     ├── blue-white-light-report-template.html # light 模板（含虚构示例内容）
@@ -111,14 +113,14 @@ blue-white-design/
     └── preview-light.png                     # light 渲染预览
 ```
 
-维护顺序固定：**先改 `references/design-spec.md`，再同步根目录 `DESIGN.md`、三份参考执行页、入口 `SKILL.md` 与两份模板**，确保共 8 项核心资料保持一致，避免规范与模板漂移。
+维护顺序固定：**先更新 `DESIGN.md` 与 `references/design-spec.md`（执行 `designmd lint` 与 `python3 scripts/validate.py`），再同步三份参考执行页、入口 `SKILL.md` 与两份模板**，确保共 8 项核心资料保持一致，避免规范与模板漂移。
 
 ## 设计基线
 
 ### 间距与形状
 
 - 间距唯一梯度：`4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 56 / 64px`
-- 圆角三档：`12px` 小件、`24px` 卡片、`32px` 首屏；胶囊 `999px`、正圆 `50%` 是形状例外
+- 圆角三档：`12px` 小件、`24px` 卡片、`32px` 首屏；胶囊 `9999px`、正圆 `50%` 是形状例外
 - 阴影每套三档：`s / m / l`，只用蓝色投影，不用灰影
 - 容器 `max-width: 1080px`；断点 `760px`，另设 `1024px` 中间态（只调布局不改字号）
 

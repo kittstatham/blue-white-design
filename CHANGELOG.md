@@ -8,15 +8,16 @@
 
 ### 新增
 
-- **Google `DESIGN.md` 机读契约**：新增根目录 `DESIGN.md`，全面对齐 Google `DESIGN.md` 规范，提供深蓝白（`deep`）与浅蓝白（`light`）双套隔离的机读 Token（38 colors、13 typography scales、4 rounded、12 spacing、33 components）及正反约束。
+- **Google `DESIGN.md` 机读契约**：新增根目录 `DESIGN.md`，全面对齐 Google `DESIGN.md` 规范，提供深蓝白（`deep`）与浅蓝白（`light`）双套隔离的机读 Token（含浅香槟暖角色底色与拆分后的 `section-no-deep` / `section-no-light` 字阶）及正反约束。
 - **`@google/design.md` 工具链校验与导出**：通过 `designmd lint`（`0 errors, 0 warnings`），支持 `dtcg`、`css-tailwind`、`json-tailwind` 三种格式导出，实现「Skill 工作流 + `DESIGN.md` 机读契约」双轨协同。
+- **自动化校验与 CI**：新增零依赖静态检查脚本 `scripts/validate.py` 与 `.github/workflows/ci.yml`，每次 push / PR 自动执行 8 文件一致性、CSS 变量/回退检查及 `designmd lint / export`。
 
 ### 变更
 
 - `SKILL.md` 升级至 v3.4：更新双轨协同目标、选型表及 HTML / PPTX 工作流，要求先读根目录 `DESIGN.md`。
 - `references/design-spec.md` 升级至 v3.4，附录 A 新增 `VR-06` 实测验证记录。
-- `references/deep-blue-white.md`、`references/light-blue-white.md`、`references/pptx-guide.md` 与两套 HTML 模板头部版本号同步至 v3.4。
-- 同步更新 `README.md` 版本号、目录结构与维护顺序说明。
+- `references/deep-blue-white.md`、`references/light-blue-white.md`、`references/pptx-guide.md` 与两套 HTML 模板头部版本号同步至 v3.4；全库胶囊圆角统一为 `9999px`，浅蓝白 HTML 模板卡片升级为三段式缎面微渐变（`#FFFFFF → #FAFCFF → #EEF5FF`）。
+- 同步更新 `README.md` 版本号、目录结构与双源维护顺序说明。
 
 ## v3.3 — 2026-12-05
 

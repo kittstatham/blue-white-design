@@ -17,7 +17,7 @@
 | 页面底 | `linear-gradient(180deg,#eef4fd,#f7fafd 40%,#eef4fd)` |
 | 首屏 / 首屏描边 | `linear-gradient(120deg,#deedff,#f0f7ff 65%,#ffffff)` / `#c6dcfa` |
 | 光晕 | `radial-gradient(circle,#abcfff66,transparent 70%)` |
-| 卡片（缎面微渐变） | `linear-gradient(160deg,#ffffff,#f3f8ff)`（高质感单页/PPTX 用三段 `#ffffff → #fafcff → #eef5ff`） |
+| 卡片（缎面微渐变） | `linear-gradient(160deg,#ffffff 0%,#fafcff 55%,#eef5ff 100%)`（三段式缎面微渐变） |
 | 重点列一体化渐变 | `linear-gradient(180deg,#a8ccff 0%,#c7dfff 15%,#e1eeff 28%,#ecf4ff 66%,#e2eeff 100%)`（对等列 B 略调至 `#9ec6ff` 起步） |
 | 表头 | `linear-gradient(135deg,#eaf2ff,#f5f9ff)` |
 | 收尾 / 收尾描边 | `linear-gradient(135deg,#e1eeff,#ffffff)` / `#bbd6fb` |
@@ -32,7 +32,7 @@
 
 - 字阶成组引用 `--type-*`：`--type-hero`（`clamp(26px,3.15vw,34px)/1.29/800`）、`--type-h2` 24/36/800、`--type-h3` 18/28/700、`--type-lead` 20/32/700、`--type-body` 15/28/400、`--type-table` 14/24/400、`--type-button` 14/24/600、`--type-section-no` 14/36/700（文字式 `01 /`）、`--type-caption` 13/24/400、`--type-tag` 12/20/600。不散写字号 + 行高对。
 - 容器1080px居中，桌面padding32/24/64，手机16/16/40；首屏padding40、手机24；卡片24、手机16；gap16；章距40。
-- 间距只4/8/12/16/24/32/40/48/56/64；圆角只12/24/32；pill999/圆50%是形状例外。
+- 间距只4/8/12/16/24/32/40/48/56/64；圆角只12/24/32；pill9999/圆50%是形状例外。
 - 1024px 中间宽度只调容器内边距与网格列数，不改字号；760px 下正文双栏转单栏。
 - 方向用逻辑属性：`border-inline-start`、`padding-inline-start`、`text-align:start`、`inset-inline-start`。
 - 首屏直接呈现标签、标题、引言、来源；不要套反白玻璃结论。章节用“01 / 标题”即可，不强制实心编号徽章。

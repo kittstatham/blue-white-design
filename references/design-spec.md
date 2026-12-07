@@ -87,7 +87,7 @@ canonical: references/design-spec.md
 ### 2.3 间距、圆角、布局
 
 - 间距唯一梯度：`4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 56 / 64px`。边框宽度、字体和形状尺寸不受间距梯度约束。
-- 圆角只三档：`12px` 小件、`24px` 卡片/总结、`32px` 首屏；胶囊 `999px`、正圆 `50%` 是形状，不加第四档。
+- 圆角只三档：`12px` 小件、`24px` 卡片/总结、`32px` 首屏；胶囊 `9999px`、正圆 `50%` 是形状，不加第四档。
 - 容器 `max-width:1080px`，居中；桌面外层 `32px 24px 64px`，手机 `16px 16px 40px`。
 - 首屏内边距 40px，手机 24px；卡片 24px，手机 16px；网格 gap 16px。
 - 章节间距：deep 56px，light 40px。说明按标题起点对齐，不用浮动补空格。
@@ -287,7 +287,7 @@ canonical: references/design-spec.md
 | VR-03 | 2026-11-19 | 确定性静态检查 | 合成色对、token 使用、字阶组合、hover/active、清单哈希、链接与脱敏扫描 | 结果见 `validation-result.json` 的 `issue_traces`；静态检查不替代视觉与键盘验收。 |
 | VR-04 | 2026-11-19 | Chrome 设备指标覆写 320–1440px，另模拟打印 / 强制色彩 / 减少动效 | 两套模板的整页溢出、玻璃层数、媒体查询回退 | 320/360/390/640/768/1024/1280/1440 均无整页横向溢出，表格仅在容器内滚动；打印下玻璃模糊归零、底实白、导航隐藏、首屏文字转 ink；减少动效下 spinner 隐藏；强制色彩由系统接管颜色。桌面窗口直接设 360/390 会被钳制为约 500px，窄屏必须用设备指标覆写。 |
 | VR-05 | 2026-12-05 | `python-pptx` + LibreOffice Impress 24.2 + `pdftoppm` 180 DPI（fontconfig 映射 `Noto Sans CJK SC`） | 浅蓝白单页架构重设计与既有 `20"×11.25"` 企业 PPT 局部美化 | 仅设 `shadow.inherit=False` 仍会残留 `<a:effectRef idx="2">` 主题灰影，必须清零 `effectRef` 并按规范顺序写入 `<p:spPr>`；连续五段浅天蓝→浅冰蓝渐变配无装饰条缎面卡与蓝影，过渡自然且三方角色清晰；局部美化保留元素经 XML 逐字节校验零改动。 |
-| VR-06 | 2026-12-07 | `@google/design.md` CLI（`designmd lint` / `export`） | 根目录 `DESIGN.md` 格式、10 节顺序、`@path` 引用、WCAG 对比度、孤立 Token 与 Tailwind/DTCG 导出 | `lint` 通过：`0 errors, 0 warnings`（解析 38 colors、13 typography scales、4 rounded、12 spacing、33 components）；`dtcg`、`css-tailwind`、`json-tailwind` 三格式导出均退出码 0。 |
+| VR-06 | 2026-12-07 | `@google/design.md` CLI（`designmd lint` / `export`）+ `scripts/validate.py` | 根目录 `DESIGN.md` 格式、10 节顺序、`@path` 引用、WCAG 对比度、孤立 Token、Tailwind/DTCG 导出与 8 文件静态一致性 | `lint` 通过：`0 errors, 0 warnings`（解析 39 colors、14 typography scales、4 rounded、12 spacing、36 components）；`dtcg`、`css-tailwind`、`json-tailwind` 三格式导出与 `scripts/validate.py` 均退出码 0。 |
 
 ## 附录 B · 走查问题编号（可追溯留档）
 
