@@ -1,7 +1,6 @@
 ---
 name: blue-white-design
 description: 蓝白报告与汇报设计技能，提供符合 Google DESIGN.md 规范的机读契约（DESIGN.md）以及深蓝白（deep，重点汇报展示）与浅蓝白（light，长文方案与一页纸阅读）两套分开的轻量设计规范、单文件 HTML 模板与可编辑 PPTX 设计工程指南；v3.1 加入局部玻璃层，v3.2 补全交互态与回退口径，v3.3 新增浅蓝白多列连续渐变、无装饰条缎面卡片质感、既有 PPT 局部美化母版保护与 OOXML 避坑验收，v3.4 全面对齐 Google DESIGN.md 规范并通过官方 designmd lint / export 校验。用于报告、周报、竞品分析、方案、待办清单、工作汇报、dashboard 及 PPT/PPTX 单页重设计与美化。用户提到蓝白风格、深蓝白、浅蓝白、浅色蓝白、报告HTML、PPT美化、按DESIGN规范时使用；按所选套装生成，不混用深浅首尾与文字配色。
-agent_created: true
 ---
 
 # 蓝白双风格设计 · v3.4
@@ -81,4 +80,4 @@ agent_created: true
 
 ## 维护
 
-先更新 `DESIGN.md` 与 `references/design-spec.md`，执行 `designmd lint` 与三格式 `export` 校验，再同步三份参考执行页、本入口与两份模板，保持 8 个文件成套一致；交付前复制分发副本并逐字节核对。目录结构使用相对路径，不写设备绝对路径、账号、仓库地址或外部链接。发布到共享技能库、跨设备同步与版本回执按对应授权单独执行，不以发布授权代替结果验收。
+先更新 `DESIGN.md` 与 `references/design-spec.md`，执行 `python3 scripts/validate.py` 与 `designmd lint` / 三格式 `export` 校验，再同步三份参考执行页、本入口与两份模板，保持 8 个核心文件成套一致。目录结构统一使用相对路径，不写设备绝对路径、账号或外部私有链接。

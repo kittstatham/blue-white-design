@@ -52,7 +52,7 @@
 
 ## 玻璃层（v3.1，仅一处，保留玻璃）
 
-依据文章方法：面板压在渐变交界上，先有能看清的半透明白底，再模糊背后内容；文字保持清晰；不支持 `backdrop-filter` 时保留高不透明底。
+实现原则：面板压在渐变交界上，先有能看清的半透明白底，再模糊背后内容；文字保持清晰；不支持 `backdrop-filter` 时保留高不透明底。
 
 ```css
 .glass{position:relative;background:var(--glass-fill);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border:1px solid var(--glass-stroke-soft);border-radius:var(--radius-m);color:var(--ink);box-shadow:var(--shadow-s)}
@@ -85,9 +85,7 @@
 
 正文/标签≥4.5:1、大字≥3:1；不用`#7d90ad`小字、浅蓝底上的亮蓝小字。玻璃按合成底测量。760px 下双栏转单栏；1024px 中间宽度、360/390px 无整页横向滚动（窄屏用设备指标覆写，桌面缩窗口会被钳制在约 500px），长路径可换行；200% 缩放按整页缩放验收，等效视口减半。检查首/中/尾、空态、长数字、键盘、减少动效与打印；额外看一次不支持 `backdrop-filter` 的降级版本。
 
-## 与参考页的取舍
-
-保留首屏/卡片/表头/收尾配色、墨蓝正文和蓝影。将38px首屏padding→40px、25px卡片padding→24px、17pxgap→16px、42px章距→40px、30px首屏圆角→32px，统一正文15/28；这是轻量规范化，不是任意换风格。
+## 边界与禁止项
 
 **禁止**：深蓝首屏或收尾、深蓝硬切冠头、白字、反白毛玻璃、正文渐变、满屏蓝色实块、给每张卡片加左/顶装饰色条、同级模块用悬殊深橙/浅桃对比、无意义统计卡、层层套卡、给正文或表格套玻璃、把 deep 的深底玻璃卡搬过来、把本套玻璃导航条改成实白条、hover 与 active 同色、物理方向属性、未使用 token。
 

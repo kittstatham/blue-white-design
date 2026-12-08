@@ -197,9 +197,9 @@ canonical: references/design-spec.md
 - 收尾：closing-bg + closing-line + 墨蓝字；不借用深蓝白的反白行动区。
 - 推荐结构：结论 → 章节导航 → 方案/对照 → 流程 → 待办 → 边界/依据。没有数据就不造统计卡。
 
-### 4.2 来源值与规范值分开
+### 4.2 浅蓝白收敛参数
 
-参考页首屏 padding 38px、卡片25px、gap17px、章节42px、首屏圆角30px。本规范分别收敛为40/24/16/40/32px；正文15px保留，行高收敛28px。表头、卡片、首尾渐变的颜色保留。**这是规范化复用，不是逐像素复刻。**
+浅蓝白统一收敛为：首屏内边距 `40px`（手机 `24px`）、卡片内边距 `24px`（手机 `16px`）、网格间距 `16px`、章距 `40px`、首屏圆角 `32px`、正文 `15px / 28px`，保持共享 4px 间距梯度与舒展的长文阅读节奏。
 
 ### 4.3 玻璃落点（light）
 
@@ -272,11 +272,9 @@ canonical: references/design-spec.md
 
 ## 7. 维护关系
 
-- 修改视觉规则先同步更新根目录 `DESIGN.md` 与 `references/design-spec.md`，执行 `@google/design.md` 的 `lint` 与三格式 `export` 校验，随后更新三份执行参考页（`deep-blue-white.md`、`light-blue-white.md`、`pptx-guide.md`）、入口 `SKILL.md` 与两份模板，最后核对入口引用。不保留任何设备绝对路径，脚本与技能都按相对目录解析。
-- 目录结构固定：`DESIGN.md`、`SKILL.md`、`references/design-spec.md`、`references/deep-blue-white.md`、`references/light-blue-white.md`、`references/pptx-guide.md`、`assets/blue-white-report-template.html`、`assets/blue-white-light-report-template.html`，共 8 个文件。
-- 分发副本与安装副本按同一份文本复制，逐字节核对；不要求额外生成工作区镜像，也不依赖任何外部服务。
-- 发布到共享技能库、跨设备同步和版本回执按对应授权单独执行；**本文只保存规范，不以发布授权代替结果验收**。
-- v3.4 为本机规范、技能与交付物修订（v3.3 为上一轮）；发布状态另看发布回执与审核结论。
+- 修改视觉规则先同步更新根目录 `DESIGN.md` 与 `references/design-spec.md`，执行 `python3 scripts/validate.py` 与 `@google/design.md` 的 `lint` / 三格式 `export` 校验，随后更新三份执行参考页（`deep-blue-white.md`、`light-blue-white.md`、`pptx-guide.md`）、入口 `SKILL.md` 与两份模板，最后核对入口引用。不保留任何设备绝对路径，脚本与技能均按相对目录解析。
+- 核心目录结构固定：`DESIGN.md`、`SKILL.md`、`references/design-spec.md`、`references/deep-blue-white.md`、`references/light-blue-white.md`、`references/pptx-guide.md`、`assets/blue-white-report-template.html`、`assets/blue-white-light-report-template.html`，共 8 个核心文件（辅以 `scripts/validate.py` 自动化校验）。
+- 本规范与模板全部零外部服务依赖，交付前须完成静态校验与真实浏览器/实图验收。
 
 ## 附录 A · 验证记录（非跨浏览器硬规则）
 
@@ -284,33 +282,7 @@ canonical: references/design-spec.md
 |---|---|---|---|---|
 | VR-01 | 2026-11-04 | 目标环境 Chrome（条纹对照页） | 玻璃元素及祖先分别带 `isolation:isolate`、`transform`、`opacity<1`、祖先 `filter` | 背后模糊仍生效；早前“形成 Backdrop Root 导致静默失效”的推断被否决。不同浏览器可能不同，交付前仍需实看。 |
 | VR-02 | 2026-11-04 | 同上 | 用 `filter:blur()` 替代 `backdrop-filter` | 面板文字一起被糊掉，确认为错误写法；透明度也应只写在背景 alpha 上。 |
-| VR-03 | 2026-11-19 | 确定性静态检查 | 合成色对、token 使用、字阶组合、hover/active、清单哈希、链接与脱敏扫描 | 结果见 `validation-result.json` 的 `issue_traces`；静态检查不替代视觉与键盘验收。 |
+| VR-03 | 2026-11-19 | 确定性静态检查 | 合成色对、token 使用、字阶组合、hover/active、链接与脱敏扫描 | 已固化为 `scripts/validate.py` 自动化静态检查；静态检查不替代视觉与键盘验收。 |
 | VR-04 | 2026-11-19 | Chrome 设备指标覆写 320–1440px，另模拟打印 / 强制色彩 / 减少动效 | 两套模板的整页溢出、玻璃层数、媒体查询回退 | 320/360/390/640/768/1024/1280/1440 均无整页横向溢出，表格仅在容器内滚动；打印下玻璃模糊归零、底实白、导航隐藏、首屏文字转 ink；减少动效下 spinner 隐藏；强制色彩由系统接管颜色。桌面窗口直接设 360/390 会被钳制为约 500px，窄屏必须用设备指标覆写。 |
 | VR-05 | 2026-12-05 | `python-pptx` + LibreOffice Impress 24.2 + `pdftoppm` 180 DPI（fontconfig 映射 `Noto Sans CJK SC`） | 浅蓝白单页架构重设计与既有 `20"×11.25"` 企业 PPT 局部美化 | 仅设 `shadow.inherit=False` 仍会残留 `<a:effectRef idx="2">` 主题灰影，必须清零 `effectRef` 并按规范顺序写入 `<p:spPr>`；连续五段浅天蓝→浅冰蓝渐变配无装饰条缎面卡与蓝影，过渡自然且三方角色清晰；局部美化保留元素经 XML 逐字节校验零改动。 |
 | VR-06 | 2026-12-07 | `@google/design.md` CLI（`designmd lint` / `export`）+ `scripts/validate.py` | 根目录 `DESIGN.md` 格式、10 节顺序、`@path` 引用、WCAG 对比度、孤立 Token、Tailwind/DTCG 导出与 8 文件静态一致性 | `lint` 通过：`0 errors, 0 warnings`（解析 39 colors、14 typography scales、4 rounded、12 spacing、36 components）；`dtcg`、`css-tailwind`、`json-tailwind` 三格式导出与 `scripts/validate.py` 均退出码 0。 |
-
-## 附录 B · 走查问题编号（可追溯留档）
-
-稳定编号用于下轮复盘；状态以审核报告与校验结果为准，不在本文重复结论。
-
-| 编号 | 主题 | 规范落点 |
-|---|---|---|
-| P0-1 | 唯一源引用失效与脱敏 | §7、附录 A |
-| P0-2 | 版本分叉与发布清单 | §7 |
-| P1-1 | light 玻璃与硬规则冲突 | §2.4、§4.3 |
-| P1-2 | deep 按下态与悬停同色 | §2.1、§5 |
-| P1-3 | 字阶组合游离 | §2.2 |
-| P1-4 | 空态与加载非颜色提示 | §5 |
-| P1-5 | 模糊层数量与校验假阳性 | §2.4、§3.3 |
-| P2-1 | 未使用 token 与金融组件 | §2.1 |
-| P2-2 | 单浏览器实测写成正文 | 附录 A |
-| P2-3 | 单一断点与固定字号 | §2.2、§2.3、§6 |
-| P2-4 | 物理方向属性 | §2.3 |
-| P2-5 | 走查结论缺可追溯留档 | 本附录、`validation-result.json` |
-| P1-6 | 章节导航缺按下态 | §5 |
-| P2-6 | 空态对齐与 live region 语义 | §5 |
-| P2-7 | deep 折叠 summary 缺悬停与按下 | §5 |
-| P2-8 | 加载态误用原生 disabled | §5 |
-| P3-1 | 强制色彩模式无回退 | §2.4 |
-| P3-2 | 跨界导航条描边歧义 | §3.3 |
-| P3-3 | 200% 缩放口径未定义 | §6 |
